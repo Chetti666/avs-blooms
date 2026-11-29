@@ -59,8 +59,8 @@ figure, p, h1, h2, h3 { margin: 0; }
 .motion .scene { min-height: 157svh; background: transparent; }
 .motion .scene-detail { min-height: 175svh; }
 .motion .scene-stage { position: sticky; top: 0; }
-.motion .scene-content { opacity: var(--copy-alpha, 1); }
-.motion .scene-content:focus-within { opacity: 1; }
+.motion .scene-content, .motion .scroll-cue { opacity: var(--copy-alpha, 1); }
+.motion .scene-content:focus-within, .motion .scroll-cue:focus-visible { opacity: 1; }
 .hero-media, .shade { position: absolute; inset: 0; }
 .hero-media {
   background: url('assets/portada.jpg') 52% center / cover;
@@ -72,6 +72,7 @@ figure, p, h1, h2, h3 { margin: 0; }
 }
 .hero-media video.is-ready { opacity: 1; }
 .shade-intro {
+  opacity: calc(1 - var(--detail, 0));
   background: linear-gradient(90deg, #081d16e8 0%, #091f17b0 31%, #0a23192b 78%),
     linear-gradient(0deg, #081d16b8, transparent 38%);
 }

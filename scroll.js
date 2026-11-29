@@ -39,8 +39,8 @@ function render(time) {
   previousTime = time
   animationFrame = null
   const height = window.innerHeight
-  const headerBottom = header.offsetHeight
-  const active = themes.find(section => section.getBoundingClientRect().bottom > headerBottom - 1)
+  const themeProbe = header.offsetHeight + 2
+  const active = themes.find(section => section.getBoundingClientRect().bottom > themeProbe)
   header.classList.toggle('is-light', active?.dataset.theme === 'light')
   if (reducedMotion.matches) return
 
