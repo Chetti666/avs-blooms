@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://diseno-lab.github.io/avs-blooms/">
+  <meta property="og:url" content="https://diseno-lab.github.io/avs-blooms/">
+  <meta property="og:image" content="https://diseno-lab.github.io/avs-blooms/assets/portada.jpg">
+  <meta property="og:image:alt" content="Campo de flores de AVS Blooms en Chile">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AVS Blooms · Flores de exportación">
+  <meta property="og:description" content="Flores y follajes de Chile para el mercado internacional.">
+  <meta name="theme-color" content="#122c22">
+  <meta name="description" content="AVS Blooms · Flores y follajes de Chile para exportación.">
+  <title>AVS Blooms · Flores de exportación</title>
+  <link rel="icon" type="image/png" href="assets/emblema.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="scroll.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#coleccion">Saltar a la colección</a>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="AVS Blooms, inicio">
+      <img class="logo-light" src="assets/logo-marfil.png" alt="">
+      <img class="logo-dark" src="assets/logo-bosque.png" alt="">
+    </a>
+    <nav aria-label="Principal">
+      <a href="#recorrido">El campo</a>
+      <a href="#coleccion">Colección</a>
+      <a href="#exportacion">Exportación</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="journey" data-theme="dark">
+      <div class="journey-film" aria-hidden="true">
+        <div class="hero-media">
+          <video id="film" muted playsinline preload="none" poster="assets/portada.jpg" data-src="assets/campo-en-flor.mp4" disablepictureinpicture></video>
+        </div>
+        <div class="shade shade-intro"></div>
+        <div class="shade shade-detail"></div>
+        <div class="film-progress"><i></i></div>
+      </div>
+
+      <div class="journey-scenes">
+        <section class="scene scene-intro" id="inicio" aria-labelledby="hero-title">
+          <div class="scene-stage">
+            <div class="shell scene-content hero-copy">
+              <p class="eyebrow" data-parallax="28"><i></i> Flores de exportación · Chile</p>
+              <h1 id="hero-title" data-parallax="58">De Chile<br><em>al mundo.</em></h1>
+              <div data-parallax="86">
+                <p class="hero-description">Flores y follajes que nacen entre montañas.</p>
+                <a class="button button-hero" href="#coleccion">Explorar colección <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+            <a class="scroll-cue" href="#recorrido"><span class="scroll-track" aria-hidden="true"></span> Recorre el campo <span class="arrow-down" aria-hidden="true">↓</span></a>
+          </div>
+        </section>
+
+        <section class="scene scene-detail" id="recorrido" aria-labelledby="field-title">
+          <div class="scene-stage">
+            <div class="shell scene-content detail-copy">
+              <div class="detail-inner">
+                <p class="eyebrow" data-parallax="24"><i></i> En el campo</p>
+                <h2 id="field-title" data-parallax="59">Entre montañas,<br><em>todo florece.</em></h2>
+                <p class="hero-description" data-parallax="85">De las hileras del cultivo a los pétalos de una peonía.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="collection section-pad" id="coleccion" data-theme="light" aria-labelledby="collection-title">
+      <div class="shell">
+        <div class="section-intro" data-parallax="20">
+          <p class="eyebrow"><i></i> Colección AVS</p>
+          <h2 id="collection-title">Flores <em>y follajes</em></h2>
+        </div>
+        <div class="flowers">
+          <figure class="flower" data-parallax="24">
+            <div class="photo">
+              <img src="assets/peonia.webp" alt="Peonía rosa pálido sostenida entre las plantas del cultivo" loading="lazy" width="810" height="1080" data-photo>
+            </div>
+            <figcaption>Peonías</figcaption>
+          </figure>
+          <figure class="flower" data-parallax="42">
+            <div class="photo">
+              <img src="assets/protea.webp" alt="Protea rosada abierta en el campo" loading="lazy" width="810" height="1080" data-photo>
+            </div>
+            <figcaption>Proteas</figcaption>
+          </figure>
+        </div>
+        <div class="catalog" data-parallax="18">
+          <h3>Variedades de exportación</h3>
+          <ul>
+            <li>Girasoles</li><li>Ranúnculos</li><li>Hortensias</li><li>Peonías</li><li>Proteas</li><li>Leucadendros</li><li>Ruscus</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="field-panorama" data-theme="dark" aria-hidden="true">
+      <div class="field-panorama-inner" data-parallax="18">
+        <img src="assets/campo.webp" alt="" loading="lazy" width="1600" height="1200" data-photo>
+      </div>
+    </div>
+
+    <section class="export section-pad" id="exportacion" data-theme="dark" aria-labelledby="export-title">
+      <div class="shell export-grid">
+        <div data-parallax="26">
+          <p class="eyebrow"><i></i> Exportación</p>
+          <h2 id="export-title">Del campo<br><em>a su destino.</em></h2>
+          <p class="export-description">Flores y follajes chilenos para el mercado internacional.</p>
+        </div>
+        <figure data-parallax="44">
+          <div class="photo export-photo">
+            <img src="assets/embalaje.webp" alt="Concepto de embalaje AVS Blooms con cajas kraft y detalles en verde bosque" loading="lazy" width="1500" height="633" data-photo>
+          </div>
+          <figcaption>Propuesta de embalaje para exportación</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer" data-theme="dark">
+    <div class="shell footer-inner">
+      <a href="#inicio" class="brand" data-parallax="13" aria-label="AVS Blooms, volver al inicio"><img src="assets/logo-marfil.png" alt=""></a>
+      <p data-parallax="21">Flores de exportación · Chile</p>
+      <a href="#inicio" class="back-top" data-parallax="28">Volver arriba <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>
