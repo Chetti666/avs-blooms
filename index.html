@@ -15,7 +15,7 @@
   <meta name="description" content="AVS Blooms · Flores y follajes de Chile para exportación.">
   <title>AVS Blooms · Flores de exportación</title>
   <link rel="icon" type="image/png" href="assets/emblema.png">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
   <script src="scroll.js?v=4" defer></script>
   <script src="carrusel.js?v=4" defer></script>
 </head>
@@ -101,7 +101,16 @@
           <h2 id="collection-title">Flores <em>y follajes</em></h2>
         </div>
 
-        <div class="specimen-carousel" aria-label="Variedades de exportación" aria-roledescription="carrusel">
+        <div class="specimen-carousel" role="region" aria-label="Variedades de exportación" aria-roledescription="carrusel">
+          <div class="specimen-picker" role="group" aria-label="Seleccionar variedad" hidden>
+            <button type="button" data-specimen="0" aria-pressed="true">Peonías</button>
+            <button type="button" data-specimen="1" aria-pressed="false">Proteas</button>
+            <button type="button" data-specimen="2" aria-pressed="false">Girasoles</button>
+            <button type="button" data-specimen="3" aria-pressed="false">Ranúnculos</button>
+            <button type="button" data-specimen="4" aria-pressed="false">Hortensias</button>
+            <button type="button" data-specimen="5" aria-pressed="false">Leucadendros</button>
+            <button type="button" data-specimen="6" aria-pressed="false">Ruscus</button>
+          </div>
           <div class="specimen-stage">
             <div class="specimen-track" id="variedades">
             <figure class="specimen">
@@ -153,15 +162,6 @@
             </div>
           </div>
           <p class="specimen-status" aria-live="polite" aria-atomic="true"></p>
-          <div class="specimen-picker" role="group" aria-label="Seleccionar variedad" hidden>
-            <button type="button" data-specimen="0" aria-pressed="true">Peonías</button>
-            <button type="button" data-specimen="1" aria-pressed="false">Proteas</button>
-            <button type="button" data-specimen="2" aria-pressed="false">Girasoles</button>
-            <button type="button" data-specimen="3" aria-pressed="false">Ranúnculos</button>
-            <button type="button" data-specimen="4" aria-pressed="false">Hortensias</button>
-            <button type="button" data-specimen="5" aria-pressed="false">Leucadendros</button>
-            <button type="button" data-specimen="6" aria-pressed="false">Ruscus</button>
-          </div>
           <details class="specimen-credits">
             <summary>Créditos de imágenes</summary>
             <ul>

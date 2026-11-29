@@ -278,7 +278,7 @@ h2 { margin-top: .22em; font-size: clamp(3.45rem, 7vw, 7.2rem); line-height: .93
   pointer-events: auto; cursor: pointer; transition: background .2s ease, color .2s ease;
 }
 .specimen-arrow:hover, .specimen-arrow:focus-visible { background: var(--gold); color: var(--deep); }
-.specimen-picker:not([hidden]) { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem .55rem; margin-top: 1.25rem; }
+.specimen-picker:not([hidden]) { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem .55rem; margin-bottom: 1.25rem; }
 .specimen-picker button {
   min-height: 44px; padding: .4rem .9rem; border-radius: 30px; border: 1px solid #a68e61;
   background: transparent; color: var(--forest); font: inherit; font-size: .83rem; cursor: pointer;
@@ -291,7 +291,9 @@ h2 { margin-top: .22em; font-size: clamp(3.45rem, 7vw, 7.2rem); line-height: .93
 .specimen-credits ul { list-style: none; padding: 0; }
 .specimen-credits a { text-decoration: underline; }
 @media (max-width: 700px) {
+  .collection .section-intro { margin-bottom: 1.15rem; }
   .collection h2 { font-size: clamp(2.65rem, 11.7vw, 4.5rem); }
+  .specimen-picker:not([hidden]) { margin-bottom: .95rem; }
   .specimen-track { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
   .is-ready .specimen-track { --slot: clamp(8.4rem, 39vw, 14rem); height: clamp(21rem, 110vw, 29rem); perspective: 710px; }
   .is-ready .specimen { width: clamp(10.6rem, 57vw, 15rem); }
