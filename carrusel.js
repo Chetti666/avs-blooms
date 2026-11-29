@@ -8,6 +8,13 @@ const status = carousel.querySelector('.specimen-status')
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
 const canHover = matchMedia('(hover: hover) and (pointer: fine)')
 const count = slides.length
+const flowers = slides.map(slide => slide.querySelector('.specimen-art'))
+const dialog = carousel.querySelector('.specimen-dialog')
+const sheet = dialog.querySelector('.specimen-sheet-body')
+const sheetImage = dialog.querySelector('.specimen-sheet-image')
+const sheetTitle = dialog.querySelector('#ficha-floral-titulo')
+const facts = [...carousel.querySelectorAll('.specimen-facts')]
+const closeSheet = dialog.querySelector('.specimen-close')
 let index = 0
 let gesture = null
 let suppressClick = false
@@ -30,7 +37,8 @@ function paint(drag = 0) {
     const depth = Math.abs(distance)
     slide.style.setProperty('--x', distance.toFixed(3))
     slide.style.setProperty('--depth', depth.toFixed(3))
-    slide.style.setProperty('--opacity', Math.max(0, 1 - depth * .25).toFixed(3))
+    slide.style.setProperty('--opacity', Math.max(0, 1 - depth * .39).toFixed(3))
+    slide.style.setProperty('--stack', String(12 - Math.round(depth * 3)))
     slide.toggleAttribute('data-distant', Math.abs(slot) > 2)
     slide.toggleAttribute('data-active', number === index)
   }
@@ -44,6 +52,7 @@ function select(number, announce = true) {
     const after = positionOf(i - index)
     slide.classList.toggle('no-slide', Math.abs(before - after) > count / 2)
     slide.setAttribute('aria-hidden', String(i !== index))
+    flowers[i].tabIndex = i === index ? 0 : -1
     choices[i].setAttribute('aria-pressed', String(i === index))
   }
   paint()
@@ -121,11 +130,28 @@ track.addEventListener('pointerleave', () => {
   if (gesture && !gesture.horizontal) gesture = null
   resetTilt()
 })
+function openSheet(number) {
+  const image = flowers[number].querySelector('img')
+  sheetTitle.textContent = choices[number].textContent
+  sheetImage.src = image.getAttribute('src')
+  sheetImage.alt = image.alt
+  sheet.replaceChildren(facts[number].content.cloneNode(true))
+  dialog.showModal()
+}
+
 track.addEventListener('click', (event) => {
-  if (suppressClick) return
-  const slide = event.target.closest('.specimen')
-  if (slide && slide !== slides[index]) select(slides.indexOf(slide))
+  if (suppressClick && event.detail !== 0) return
+  const flower = event.target.closest('.specimen-art')
+  if (!flower) return
+  const number = flowers.indexOf(flower)
+  if (number !== index) select(number)
+  openSheet(number)
 })
+closeSheet.addEventListener('click', () => dialog.close())
+dialog.addEventListener('click', (event) => {
+  if (event.target === dialog) dialog.close()
+})
+dialog.addEventListener('close', () => flowers[index].focus({ preventScroll: true }))
 controls.addEventListener('click', (event) => {
   const button = event.target.closest('[data-step]')
   if (button) moveBy(Number(button.dataset.step))
@@ -135,12 +161,14 @@ picker.addEventListener('click', (event) => {
   if (button) select(Number(button.dataset.specimen))
 })
 carousel.addEventListener('keydown', (event) => {
-  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+  if (dialog.open || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return
   event.preventDefault()
   moveBy(event.key === 'ArrowRight' ? 1 : -1)
   if (picker.contains(event.target)) choices[index].focus()
+  else if (track.contains(event.target)) flowers[index].focus({ preventScroll: true })
 })
 
+for (const flower of flowers) flower.disabled = false
 select(0, false)
 carousel.classList.add('is-ready')
 picker.hidden = false
