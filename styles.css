@@ -56,8 +56,8 @@ figure, p, h1, h2, h3 { margin: 0; }
   display: block; position: sticky; top: 0; height: 100svh; overflow: hidden; pointer-events: none;
 }
 .motion .journey-scenes { z-index: 1; }
-.motion .scene { min-height: 157svh; background: transparent; }
-.motion .scene-detail { min-height: 175svh; }
+.motion .scene { min-height: 130svh; background: transparent; }
+.motion .scene-detail { min-height: 146svh; }
 .motion .scene-stage { position: sticky; top: 0; }
 .motion .scene-content, .motion .scroll-cue { opacity: var(--copy-alpha, 1); }
 .motion .scene-content:focus-within, .motion .scroll-cue:focus-visible { opacity: 1; }
@@ -66,11 +66,6 @@ figure, p, h1, h2, h3 { margin: 0; }
   background: url('assets/portada.jpg') 52% center / cover;
   transform: translateY(var(--film-y, 0px)) scale(1.025);
 }
-.hero-media video {
-  display: block; width: 100%; height: 100%; object-fit: cover;
-  object-position: 52% center; opacity: 0;
-}
-.hero-media video.is-ready { opacity: 1; }
 .shade-intro {
   opacity: calc(1 - var(--detail, 0));
   background: linear-gradient(90deg, #081d16e8 0%, #091f17b0 31%, #0a23192b 78%),
@@ -81,8 +76,6 @@ figure, p, h1, h2, h3 { margin: 0; }
   background: linear-gradient(270deg, #091f17ee 0%, #091f17cf 25%, #091f174d 65%, #091f170a 100%),
     linear-gradient(0deg, #081d16a0, transparent 42%);
 }
-.film-progress { position: absolute; inset: auto 0 0; height: 2px; background: #e5c58936; }
-.film-progress i { background: var(--gold); height: 100%; display: block; transform: scaleX(var(--progress, 0)); transform-origin: left; }
 .eyebrow { display: flex; align-items: center; gap: .8rem; color: var(--bronze); }
 .eyebrow i { width: 2.3rem; height: 1px; background: currentColor; }
 .scene .eyebrow, .export .eyebrow { color: var(--gold); }
@@ -133,15 +126,15 @@ h2 { margin-top: .22em; font-size: clamp(3.45rem, 7vw, 7.2rem); line-height: .93
   .brand { width: 76px; }
   .site-header nav { gap: clamp(.55rem, 3vw, 1.5rem); }
   .site-header nav a { font-size: .57rem; letter-spacing: .07em; }
-  .motion .scene { min-height: 140svh; }
-  .motion .scene-detail { min-height: 154svh; }
+  .motion .scene { min-height: 126svh; }
+  .motion .scene-detail { min-height: 138svh; }
   .shell { width: 88%; }
   .scene-stage { align-items: end; padding-bottom: max(6.6rem, 16svh); }
   .scene .eyebrow { letter-spacing: .12em; }
   h1 { font-size: clamp(3.35rem, 12.9vw, 5.45rem); }
   .detail-copy h2 { font-size: clamp(3.15rem, 10.4vw, 5.6rem); }
   .detail-inner { margin-left: 0; }
-  .hero-media, .hero-media video { background-position: 53% center; object-position: 53% center; }
+  .hero-media { background-position: 53% center; }
   .shade-intro { background: linear-gradient(0deg, #081d16f0 0%, #091f17bb 28%, #0a231926 79%); }
   .shade-detail { background: linear-gradient(0deg, #081d16e0 0%, #091f17b0 36%, transparent 74%); }
   .scroll-cue { left: 6%; }
@@ -166,8 +159,7 @@ h2 { margin-top: .22em; font-size: clamp(3.45rem, 7vw, 7.2rem); line-height: .93
 .hero-media canvas {
   display: none; width: 100%; height: 100%; object-fit: cover; object-position: center;
 }
-.mobile-film .hero-media video { display: none; }
-.mobile-film .hero-media canvas.is-ready { display: block; }
+.hero-media canvas.is-ready { display: block; }
 .motion-opt-in {
   position: absolute; z-index: 2; top: calc(var(--header) + 1.1rem); right: max(6%, 1rem);
   border: 1px solid var(--gold); padding: .65rem .85rem; cursor: pointer;
@@ -330,5 +322,48 @@ html:has(.specimen-dialog[open]) { overflow: hidden; }
   .specimen-close { right: .8rem; margin: -.12rem -.24rem -3.05rem 0; }
   .specimen-sheet-image { width: auto; height: 132px; justify-self: center; }
   .specimen-sheet h2 { font-size: clamp(2.2rem, 10vw, 3.1rem); }
+}
+
+
+/* The media fades into the background of the following section. */
+.journey::after {
+  content: ""; position: absolute; z-index: 2; inset: auto 0 -1px;
+  height: clamp(7rem, 22svh, 16rem); pointer-events: none;
+  background: linear-gradient(to bottom, #fff0, #ffffff1f 22%, #ffffff8f 59%, #fff 100%);
+}
+.field-panorama::before {
+  content: ""; position: absolute; z-index: 1; inset: -1px 0 auto;
+  height: clamp(5rem, 19vw, 10rem); pointer-events: none;
+  background: linear-gradient(to bottom, #fff, #ffffff81 43%, #fff0);
+}
+.panorama-frame { inset-block: 25% 15%; }
+.export { background: radial-gradient(ellipse at 84% 28%, #254236, transparent 52%), linear-gradient(#122c22 65%, #0b2119); }
+.site-footer { border-top: 0; }
+.dispatch { margin-top: clamp(3.8rem, 9vw, 7rem); border-top: 1px solid #e5c58960; padding-top: clamp(1.4rem, 3vw, 2.4rem); }
+.dispatch h4 { margin: 0 0 1.1rem; color: var(--ivory); font: 400 clamp(2.2rem, 4.6vw, 4.1rem)/1 var(--serif); }
+.dispatch-grid { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: clamp(.8rem, 2vw, 1.4rem); }
+.dispatch-grid > div {
+  background: linear-gradient(148deg, #e5c5890e, #18362912 74%);
+  border: 1px solid #e5c58951; border-radius: 12px; padding: clamp(.9rem, 1.8vw, 1.5rem);
+}
+.dispatch-icon {
+  width: 42px; height: 42px; margin-bottom: .65rem; overflow: visible;
+  fill: none; stroke: #f2d491; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round;
+  filter: drop-shadow(0 0 5px #e9b95b65);
+}
+.icon-glint { fill: #ffeab7; stroke: none; }
+.dispatch dt { color: var(--ivory); font: 400 clamp(1.35rem, 2.1vw, 1.85rem)/1.1 var(--serif); }
+.dispatch dd { margin: .45rem 0 0; color: #eee4d2; font-size: .86rem; line-height: 1.56; }
+.dispatch dd strong { color: #f6d99d; white-space: nowrap; }
+.dispatch-sources { margin-top: 1.2rem; color: #d8c6a7; font-size: .76rem; }
+.dispatch-sources a { text-decoration: underline; text-underline-offset: .18em; }
+@media (max-width: 900px) {
+  .dispatch-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 440px) {
+  .dispatch-grid { grid-template-columns: 1fr; }
+  .dispatch-grid > div { display: grid; grid-template-columns: 42px 1fr; column-gap: .85rem; }
+  .dispatch-grid .dispatch-icon { grid-row: span 2; margin: .1rem 0 0; }
+  .dispatch-grid dd { grid-column: 2; }
 }
 

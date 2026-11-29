@@ -15,8 +15,8 @@
   <meta name="description" content="AVS Blooms · Flores y follajes de Chile para exportación.">
   <title>AVS Blooms · Flores de exportación</title>
   <link rel="icon" type="image/png" href="assets/emblema.png">
-  <link rel="stylesheet" href="styles.css?v=7">
-  <script src="scroll.js?v=4" defer></script>
+  <link rel="stylesheet" href="styles.css?v=8">
+  <script src="scroll.js?v=8" defer></script>
   <script src="carrusel.js?v=7" defer></script>
 </head>
 <body>
@@ -57,12 +57,10 @@
       <button class="motion-opt-in" type="button" hidden>Activar movimiento</button>
       <div class="journey-film" aria-hidden="true">
         <div class="hero-media">
-          <video id="film" muted playsinline preload="none" poster="assets/portada.jpg" data-src="assets/campo-en-flor.mp4" disablepictureinpicture></video>
-          <canvas id="film-frames" width="384" height="432" aria-hidden="true"></canvas>
+          <canvas id="film-frames" width="640" height="360" aria-hidden="true"></canvas>
         </div>
         <div class="shade shade-intro"></div>
         <div class="shade shade-detail"></div>
-        <div class="film-progress"><i></i></div>
       </div>
 
       <div class="journey-scenes">
@@ -283,6 +281,32 @@
             <p>De Chile al mercado internacional.</p>
           </li>
         </ol>
+        <section class="dispatch" aria-labelledby="dispatch-title">
+          <h4 id="dispatch-title">Claves del despacho</h4>
+          <dl class="dispatch-grid">
+            <div>
+              <svg viewBox="0 0 48 48" aria-hidden="true" class="dispatch-icon"><path d="M8 27 39 10 29 39l-6-12-15 0Z"/><path d="m23 27 16-17M9 36l6-3M15 42l6-4"/><circle cx="37" cy="8" r="2" class="icon-glint"/></svg>
+              <dt>Desplazamiento</dt>
+              <dd>El aéreo reduce el tránsito. El marítimo refrigerado se evalúa por especie, madurez y duración de la ruta.</dd>
+            </div>
+            <div>
+              <svg viewBox="0 0 48 48" aria-hidden="true" class="dispatch-icon"><path d="M19 27V11a5 5 0 1 1 10 0v16a9 9 0 1 1-10 0Z"/><path d="M24 16v17m-10-7h-4m3-6h-3m24-8h5m-2-3v6"/><circle cx="24" cy="34" r="3" class="icon-glint"/></svg>
+              <dt>Refrigeración</dt>
+              <dd>Preenfriar cuando corresponda y registrar la temperatura. Como referencia, el girasol admite almacenamiento a <strong>0–1 °C</strong>. Validar el rango para cada especie.</dd>
+            </div>
+            <div>
+              <svg viewBox="0 0 48 48" aria-hidden="true" class="dispatch-icon"><circle cx="24" cy="25" r="15"/><path d="M24 16v9l6 4M20 5h8m-4 0v5m10 3 4-4"/><circle cx="24" cy="25" r="1.7" class="icon-glint"/></svg>
+              <dt>Tiempo puerta a puerta</dt>
+              <dd>Contar desde el corte hasta la recepción. Incluir embalaje, inspección, conexiones y entrega, además del vuelo o la navegación.</dd>
+            </div>
+            <div>
+              <svg viewBox="0 0 48 48" aria-hidden="true" class="dispatch-icon"><rect x="7" y="11" width="34" height="29" rx="4"/><path d="M7 19h34M15 7v8m18-8v8m-18 12h3m5 0h3m5 0h3m-19 6h3m5 0h3"/><circle cx="33" cy="33" r="2" class="icon-glint"/></svg>
+              <dt>Temporada austral</dt>
+              <dd>Primavera y comienzos del verano. En Chile, la cosecha de peonías puede abarcar <strong>octubre–enero</strong>, según la zona y el cultivar.</dd>
+            </div>
+          </dl>
+          <p class="dispatch-sources">Referencias técnicas <a href="https://www.iata.org/en/programs/cargo/perishables">IATA</a> · <a href="https://postharvest.ucdavis.edu/produce-facts-sheets/sunflower">UC Davis</a> · <a href="https://revistaschilenas.uchile.cl/handle/2250/57583">Estudio chileno de hortensias</a> · <a href="https://bibliotecadigital.ciren.cl/items/d84f4f47-a10b-4123-b269-c9040f4299ea">FIA</a> · <a href="https://www.sag.gob.cl/ambitos-de-accion/aspectos-basicos-para-exportar-productos-agricolas">SAG</a></p>
+        </section>
       </div>
     </section>
   </main>
