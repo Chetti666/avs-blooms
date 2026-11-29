@@ -5,7 +5,6 @@ const canvas = document.querySelector('#film-frames')
 const frameContext = canvas.getContext('2d', { alpha: false })
 const motionButton = document.querySelector('.motion-opt-in')
 const handHeld = window.matchMedia('(max-width: 760px), (max-width: 1200px) and (pointer: coarse)')
-const blooms = [...document.querySelectorAll('[data-bloom]')]
 const route = document.querySelector('[data-route]')
 const header = document.querySelector('.site-header')
 const scenes = [...document.querySelectorAll('.scene')]
@@ -15,7 +14,7 @@ const layers = [...document.querySelectorAll('[data-parallax]')].map(element => 
   amount: Number(element.dataset.parallax),
   scene: element.closest('.scene'),
   photo: element.querySelector('[data-photo]'),
-  photoTravel: Number(element.querySelector('[data-photo-travel]')?.dataset.photoTravel) || (element.closest('[data-panorama]') ? 105 : 68),
+  photoTravel: element.closest('[data-panorama]') ? 105 : 68,
   offset: 0
 }))
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -136,16 +135,6 @@ function render(time) {
     layer.offset = scene ? -amount * (sceneTravel * .59 + relative * .26) : -amount * relative * lowerScale
     element.style.setProperty('--offset', `${layer.offset.toFixed(2)}px`)
     if (photo) photo.style.setProperty('--photo-offset', `${(relative * photoTravel * lowerScale).toFixed(2)}px`)
-  }
-
-  for (const [index, bloom] of blooms.entries()) {
-    const rect = bloom.getBoundingClientRect()
-    const unfold = smoothstep((height * .97 - rect.top) / (height * .72))
-    const direction = index % 2 ? 1 : -1
-    bloom.style.setProperty('--ink-scale', (.64 + unfold * .37).toFixed(3))
-    bloom.style.setProperty('--ink-rotate', `${((1 - unfold) * 19 * direction).toFixed(2)}deg`)
-    bloom.style.setProperty('--wash-scale', (.93 + unfold * .11).toFixed(3))
-    bloom.style.setProperty('--droplet-offset', `${((1 - unfold) * 27).toFixed(2)}px`)
   }
 
   const routeBounds = route.getBoundingClientRect()
