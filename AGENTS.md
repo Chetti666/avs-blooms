@@ -2,28 +2,74 @@
 
 ## What this is
 
-Static single-page marketing site for AVS Blooms (Spanish, `es-CL`). No package manager, build, test, lint, or CI. Plain HTML/CSS/JS with classic deferred globals — no modules or bundler. GitHub Pages publishes the repo root of `main` directly, so every push is production. Open `index.html` in a browser, or serve locally with `python -m http.server 8000`.
+Static single-page marketing site for AVS Blooms (Spanish, `es-CL`) built with
+Next.js 16 App Router and exported as static HTML (`output: 'export'`). No server,
+database, or API routes. GitHub Actions builds `out/` and publishes it to GitHub
+Pages on every push to `main`.
+
+## Commands
+
+```bash
+npm install
+npm run dev       # http://localhost:3000
+npm run build     # static export to out/
+npm run preview   # serves out/ at http://localhost:4173 (needs Python 3)
+```
+
+There is no test or lint script. `next build` runs the TypeScript check.
 
 ## Layout
 
-- `index.html` — markup, all copy, SEO/Open Graph metadata, inline SVG icons, specimen detail templates.
-- `styles.css` — all styling; main mobile breakpoint is 700px (plus 900/440px for the dispatch grid).
-- `scroll.js` — hero film canvas, parallax, header theme switching, export-route progress.
-- `carrusel.js` — collection carousel, drag/keyboard handling, detail `<dialog>`.
-- Root `*.webp` — flower renders and `pelicula-{amplio,vertical}-0..9.webp` film sprite sheets.
-- `assets/` — photos, logos, and favicon used by CSS/HTML.
+- `app/layout.tsx` — `<html lang="es">`, metadata/OG, viewport, `<link>` to the global CSS.
+- `app/page.tsx` — server component that composes the sections.
+- `app/sitemap.ts`, `app/robots.ts`, `app/not-found.tsx` — generated SEO routes and `404.html`.
+- `components/` — one component per section. `Journey.tsx` and `SpecimenCarousel.tsx` are the only `'use client'` islands.
+- `components/icons/` — inline SVG symbols and dispatch icons.
+- `lib/specimens.ts` — single source for the 7 varieties (name, image, alt, ficha, source).
+- `lib/route.tsx` — export steps, dispatch keys and technical sources.
+- `lib/asset.ts` — prefixes runtime-built asset paths with the base path.
+- `lib/site.ts` — canonical site URL.
+- `public/styles.css` — the whole stylesheet, served as-is.
+- `public/assets/` — photos, logos and favicon.
+- `public/*.webp` — flower renders (`*-3d.webp`) and film sprite sheets (`pelicula-{amplio,vertical}-0..9.webp`).
 
 ## Gotchas
 
-- **Cache busting:** `index.html` appends `?v=N` to `styles.css`, `scroll.js`, and `carrusel.js`. Bump the relevant version when editing one, or GitHub Pages/browser caches will serve stale files.
-- **Carousel order is index-based:** `.specimen` figures, `.specimen-picker` buttons, and `.specimen-facts` templates must stay in the same order. Picker text becomes the dialog title. Buttons start `disabled`; JS enables them, so the collection does not work without JS.
-- **Film sequence is hardcoded:** `scroll.js` assumes `framesPerSheet = 18`, `frameCount = 172`, a 3×6 grid per sheet, and `pelicula-<profile>-<n>.webp` filenames. Regenerating frames requires matching all of these.
-- **Breakpoints differ:** JS switches to the vertical film profile at 760px (or ≤1200px with a coarse pointer), while CSS switches at 700px. Update both when changing the mobile breakpoint.
-- **Header theme:** `data-theme="light|dark"` on full-width sections drives the fixed header's `is-light` class via `scroll.js`. Add it to new sections that need the light header.
-- **URLs are hardcoded:** canonical, `og:url`, `og:image`, and `sitemap.xml` all point to `https://diseno-lab.github.io/avs-blooms/`. Update all together if the domain changes.
-- **Dead files:** `orbita.js`, `orbita-ruscus.bin`, `assets/campo-en-flor.mp4`, `movil-*.jpg`, `*-tallo.webp`, and `assets/{peonia,protea}.webp` are unreferenced. `index.html` loads only `scroll.js` and `carrusel.js`. The README's claim that `scroll.js` controls "the video" is stale — it drives canvas sprite frames.
+- **basePath:** Pages serves the project at `/avs-blooms`. `next.config.mjs` reads
+  `NEXT_PUBLIC_BASE_PATH` (the workflow sets it to `/avs-blooms`; local builds
+  default to empty). Any asset path built at runtime — film sheets, specimen
+  images, logos — must go through `asset()`. Paths rendered in JSX from
+  `lib/` data already use it.
+- **CSS lives in `public/`:** it is linked with `<link>` in `app/layout.tsx`, not
+  imported, so its relative `url('assets/...')` keeps resolving against
+  `/avs-blooms/styles.css`. Do not move it to `app/globals.css` without rewriting
+  every `url()`; Next does not apply `basePath` to CSS URLs.
+- **Film sequence is hardcoded:** `Journey.tsx` assumes `framesPerSheet = 18`,
+  `frameCount = 172`, a 3×6 grid per sheet, and
+  `pelicula-<profile>-<n>.webp` filenames. Regenerating frames requires matching
+  all of these.
+- **Breakpoints differ:** JS switches to the vertical film profile at 760px (or
+  ≤1200px with a coarse pointer), while CSS switches at 700px. Update both when
+  changing the mobile breakpoint.
+- **Header theme:** `data-theme="light|dark"` on full-width sections drives the
+  fixed header's `is-light` class from the `Journey` effect. Add it to new
+  sections that need the light header.
+- **`.motion` is post-hydration:** the effect adds `.motion` to `<html>`; all
+  scroll-driven CSS depends on it. The carousel buttons start `disabled` and are
+  enabled after hydration, so the collection does not work without JS.
+- **Carousel order:** driven by `lib/specimens.ts`. Adding or reordering entries
+  updates picker, figures and ficha together — no index syncing needed.
+- **URLs are hardcoded:** `lib/site.ts`, canonical/OG in `app/layout.tsx`, and
+  `app/sitemap.ts` all point to `https://diseno-lab.github.io/avs-blooms/`.
+  Update them together if the domain changes.
+- **No cache busting:** Next hashes its own assets; `styles.css` is served from
+  `public/` and may need a manual cache header change if it is ever edited.
 - Keep all user-facing copy, alt text, and ARIA labels in Spanish.
 
 ## Verify
 
-No automated checks. Open the page at desktop and ≤700px widths, and test with `prefers-reduced-motion: reduce` (motion is opt-in in that mode). Check nav anchors, carousel click/drag/keyboard, and dialog close.
+Run `npm run build` and `npm run preview`, then open the page at desktop and
+≤700px widths. Test with `prefers-reduced-motion: reduce` (motion is opt-in in
+that mode) and with JS disabled. Check nav anchors, carousel click/drag/keyboard,
+ficha open/close and focus return, the film canvas, and the light header on the
+collection.
