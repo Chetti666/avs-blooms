@@ -139,17 +139,19 @@ function openSheet(number) {
   dialog.showModal()
 }
 
-track.addEventListener('click', (event) => {
-  if (suppressClick && event.detail !== 0) return
-  const flower = event.target.closest('.specimen-art')
-  if (!flower) return
-  const number = flowers.indexOf(flower)
-  if (number !== index) select(number)
-  openSheet(number)
-})
+for (const [number, flower] of flowers.entries()) {
+  flower.addEventListener('click', (event) => {
+    if (suppressClick && event.detail !== 0) return
+    if (number !== index) select(number)
+    openSheet(number)
+  })
+}
 closeSheet.addEventListener('click', () => dialog.close())
-dialog.addEventListener('click', (event) => {
-  if (event.target === dialog) dialog.close()
+dialog.addEventListener('pointerdown', (event) => {
+  if (event.target !== dialog) return
+  const box = dialog.getBoundingClientRect()
+  if (event.clientX < box.left || event.clientX > box.right ||
+      event.clientY < box.top || event.clientY > box.bottom) dialog.close()
 })
 dialog.addEventListener('close', () => flowers[index].focus({ preventScroll: true }))
 controls.addEventListener('click', (event) => {
