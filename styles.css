@@ -367,3 +367,19 @@ html:has(.specimen-dialog[open]) { overflow: hidden; }
   .dispatch-grid dd { grid-column: 2; }
 }
 
+
+.specimen-art { position: relative; }
+.specimen-orbit {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; opacity: 0;
+}
+.specimen-art.has-model > img { opacity: 0; }
+.specimen-art.has-model > .specimen-orbit { opacity: 1; }
+.specimen-motion {
+  display: block; margin: .55rem auto 0; padding: .5rem .7rem;
+  color: #74501d; background: transparent; border: 0; font: inherit;
+  font-size: .76rem; cursor: pointer; text-underline-offset: .22em;
+}
+.specimen-motion[hidden] { display: none; }
+.specimen-motion:hover, .specimen-motion:focus-visible { text-decoration: underline; }
+
